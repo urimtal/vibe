@@ -10,7 +10,7 @@
 
 ## English
 
-Interactive session site for the masterclass **"AI in Journalism: Vibe-Coding and News Automation"** — CARAVAN · Connect for Peace 2026 festival, Almaty, SmartPoint (Freedom hall), **8 July 2026, 11:30–13:00**, session language: Russian. Trainer: Askhat Yerkimbay (Internews).
+Interactive session site for the masterclass **"AI in Journalism: Vibe-Coding and News Automation"** — CARAVAN · Connect for Peace 2026 festival, Almaty, SmartPoint (Freedom hall), **8 July 2026, 11:30–13:00**, session language: Russian. Trainer: Askhat Yerkimbay (SDU University).
 
 > ⚡ The site itself is a live demonstration of the method it teaches: built in one evening with Claude Code, zero lines of code written by hand.
 
@@ -25,7 +25,7 @@ The whole session runs through this site on participants' phones:
 5. **The Radar formula** — agent + "hands" + "alarm clock" = Radar
 6. **Demo** — teams share their agent links via Telegram
 7. **Materials** — "Build Your Own Radar" guides (KK/RU), the Amditis article, Knight Center
-8. **Ethics and boundaries** — a digest of Knight Center courses and the Internews GenAI Policy
+8. **Ethics and boundaries** — a digest of Knight Center courses
 
 ### How it works (technical)
 
@@ -33,7 +33,7 @@ The whole session runs through this site on participants' phones:
 - **No backend, no data collection.** Name, team and checklist state live only in the participant's own browser (`localStorage`). Nothing is ever sent to a server.
 - **Hash-based assignment:** djb2 hash of the name → `hash % 6` → newsroom. Deterministic (same name = same team), computed on the phone. Not perfectly balanced — the trainer merges small teams in the room (the site tells participants to expect this).
 - **Hosting:** GitHub Pages (`main` branch, root). Static CDN — does not fall over regardless of audience size.
-- **Design:** the festival's official style — cream `#F6ECE0`, navy `#1B2A4A`, orange `#D9661E`, Montserrat, EU + Connect for Peace + Internews logo band on top, ornament strip at the bottom. Mobile-first, two-column grid on large screens.
+- **Design:** the festival's official style — cream `#F6ECE0`, navy `#1B2A4A`, orange `#D9661E`, Montserrat, EU + Connect for Peace logo band on top, ornament strip at the bottom. Mobile-first, two-column grid on large screens.
 
 ### Reusing for a future training
 
@@ -53,15 +53,15 @@ After editing: `git commit` + `git push` — GitHub Pages redeploys in 1–2 min
 
 ### Credits
 
-Askhat Yerkimbay — ayerkimbay@internews.org
+Askhat Yerkimbay, SDU University
 Built by vibe-coding with Claude Code (July 2026).
-Frameworks referenced: Joe Amditis (Center for Cooperative Media / Knight Center), Internews GenAI Policy.
+Frameworks referenced: Joe Amditis (Center for Cooperative Media / Knight Center).
 
 ---
 
 ## Қазақша
 
-**«ИИ в журналистике: вайб-кодинг и автоматизация новостей»** мастер-класының интерактивті сайты — CARAVAN · Connect for Peace 2026 фестивалі, Алматы, SmartPoint (Freedom залы), **8 шілде 2026, 11:30–13:00**, сессия тілі — орысша. Тренер: Асхат Еркімбай (Internews).
+**«ИИ в журналистике: вайб-кодинг и автоматизация новостей»** мастер-класының интерактивті сайты — CARAVAN · Connect for Peace 2026 фестивалі, Алматы, SmartPoint (Freedom залы), **8 шілде 2026, 11:30–13:00**, сессия тілі — орысша. Тренер: Асхат Еркімбай (SDU University).
 
 > ⚡ Бұл сайттың өзі — үйрететін әдістің көрнекі мысалы: бір кеште, қолмен нөл жол код жазылмай, Claude Code-пен құрастырылған.
 
@@ -76,7 +76,7 @@ Frameworks referenced: Joe Amditis (Center for Cooperative Media / Knight Center
 5. **Радар формуласы** — агент + «қолдар» + «оятар» = Радар
 6. **Демо** — командалар агент сілтемесін Telegram арқылы бөліседі
 7. **Материалдар** — «Өз Радарыңды құрастыр» гайдтары (қаз/ор), Амдитис мақаласы, Knight Center
-8. **Этика және шекаралар** — Knight Center курстары мен Internews GenAI Policy конспектісі
+8. **Этика және шекаралар** — Knight Center курстарының конспектісі
 
 ### Қалай жұмыс істейді (техникалық)
 
@@ -84,7 +84,7 @@ Frameworks referenced: Joe Amditis (Center for Cooperative Media / Knight Center
 - **Бэкенд жоқ, дерек жиналмайды.** Аты-жөн, редакция, чек-лист күйі — тек қатысушының өз браузерінде (`localStorage`). Серверге ешбір байт кетпейді.
 - **Хэш-бөлу:** аттың djb2-хэші → `hash % 6` → редакция. Детерминді (сол ат = сол редакция), телефон ішінде есептеледі. Дәл тепе-тең емес — аз топты тренер залда біріктіреді (сайт бұл туралы алдын ала ескертеді).
 - **Хостинг:** GitHub Pages (`main` бұтағы, түбір). Статикалық CDN — қатысушы санынан құламайды.
-- **Дизайн:** фестивальдің ресми стилі — кремовый `#F6ECE0`, navy `#1B2A4A`, қызғылт сары `#D9661E`, Montserrat, жоғарыда EU + Connect for Peace + Internews лого-жолағы, төменде ою-өрнек. Mobile-first, үлкен экранда 2 бағанды grid.
+- **Дизайн:** фестивальдің ресми стилі — кремовый `#F6ECE0`, navy `#1B2A4A`, қызғылт сары `#D9661E`, Montserrat, жоғарыда EU + Connect for Peace лого-жолағы, төменде ою-өрнек. Mobile-first, үлкен экранда 2 бағанды grid.
 
 ### Болашақта қайта пайдалану
 
@@ -104,6 +104,6 @@ Frameworks referenced: Joe Amditis (Center for Cooperative Media / Knight Center
 
 ### Авторлық
 
-Асхат Еркімбай — ayerkimbay@internews.org
+Асхат Еркімбай, SDU University
 Claude Code-пен вайб-кодинг әдісімен жасалған (шілде 2026).
-Фреймворк-дереккөздер: Джо Амдитис (Center for Cooperative Media / Knight Center), Internews GenAI Policy.
+Фреймворк-дереккөздер: Джо Амдитис (Center for Cooperative Media / Knight Center).
