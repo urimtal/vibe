@@ -1,676 +1,320 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Вайб-кодинг · CARAVAN 2026</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-радар для редакции · Media Forum 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --cream:#F6ECE0; --navy:#1B2A4A; --navy-soft:#2E4370;
-    --accent:#D9661E; --accent-soft:#F7DDC2;
-    --card:#FFFFFF; --ok:#2E7D4F;
-    --radius:16px;
-    --line:rgba(27,42,74,.14);
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    background:var(--cream); color:var(--navy); line-height:1.6;
-  }
-  .wrap{max-width:1140px; margin:0 auto; padding:0 20px 80px;}
-  h1{font-weight:800; font-size:clamp(1.7rem, 3.6vw, 2.9rem); line-height:1.16; letter-spacing:-.015em; margin-bottom:10px; max-width:20ch;}
-  h2{font-weight:800; font-size:clamp(1.3rem, 2.3vw, 1.9rem); letter-spacing:-.01em; margin:0 0 18px; color:var(--navy); display:flex; align-items:baseline; gap:12px;}
-  h2 .num{font-size:.62em; font-weight:800; color:var(--accent); letter-spacing:.06em;}
-  h3{font-weight:700; font-size:1.05rem; margin-bottom:8px;}
-  p{margin-bottom:10px;}
-  a{color:var(--accent);}
-  section{margin-top:56px;}
-  .card{background:var(--card); border-radius:var(--radius); padding:22px; box-shadow:0 3px 16px rgba(27,42,74,.07); margin-bottom:16px;}
-
-  /* logo band (фирменная шапка фестиваля) */
-  .logo-band{background:var(--cream); padding:16px 0 12px;}
-  .logo-band-inner{max-width:1140px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
-  .logo-band img{width:auto; display:block; flex-shrink:1; min-width:0; max-width:42%; object-fit:contain;}
-  .logo-eu{height:28px;}
-  .logo-cfp{height:31px;}
-  .logo-inw{height:25px;}
-  @media (min-width:640px){
-    .logo-eu{height:44px;}
-    .logo-cfp{height:48px;}
-    .logo-inw{height:40px;}
-  }
-
-  /* bottom ornament */
-  .ornament{display:block; width:100%; height:auto; margin-top:56px;}
-
+  :root{--navy:#04061A; --deep:#0B5FD9; --acc:#4DA9F2; --bright:#00C3FB; --light:#F2F5FF; --muted:#4A5785; --line:#C9D3F2; --white:#fff;}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; font-family:Montserrat,Arial,sans-serif; color:var(--navy); background:var(--light); line-height:1.5; font-size:16px}
+  a{color:var(--deep)}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 22px}
   /* hero */
-  header{padding:44px 0 10px;}
-  .badge{display:inline-block; background:var(--navy); color:var(--cream); font-size:.72rem; font-weight:600; padding:6px 14px; border-radius:20px; margin-bottom:18px; letter-spacing:.06em; text-transform:uppercase;}
-  .hero-bar{width:76px; height:6px; background:var(--accent); border-radius:3px; margin:18px 0 16px;}
-  .sub{color:var(--navy-soft); font-size:clamp(.95rem, 1.3vw, 1.15rem); max-width:56ch;}
-  .vibe-note{font-size:.85rem; color:var(--navy-soft); margin-top:12px; font-style:italic;}
-
-  /* nav chips */
-  nav{position:sticky; top:0; background:var(--cream); padding:12px 0; z-index:50; overflow-x:auto; white-space:nowrap; -webkit-overflow-scrolling:touch; border-bottom:1px solid var(--line);}
-  nav a{display:inline-block; font-size:.82rem; font-weight:600; text-decoration:none; color:var(--navy); background:#fff; border:1px solid rgba(27,42,74,.18); border-radius:20px; padding:6px 14px; margin-right:8px; transition:background .15s,color .15s;}
-  nav a:hover{background:var(--navy); color:var(--cream);}
-
-  /* name form */
-  input[type=text]{width:100%; font-family:inherit; font-size:1.05rem; padding:13px 15px; border:2px solid var(--navy-soft); border-radius:12px; background:#fff; color:var(--navy);}
-  input[type=text]:focus{outline:none; border-color:var(--accent);}
-  .btn{display:inline-block; width:100%; text-align:center; font-family:inherit; font-size:1rem; font-weight:700; padding:14px; margin-top:12px; border:none; border-radius:12px; background:var(--accent); color:#fff; cursor:pointer; letter-spacing:.01em;}
-  .btn:active{transform:scale(.98);}
-  .btn-secondary{background:var(--navy);}
-  .btn-small{width:auto; font-size:.85rem; padding:9px 16px; margin-top:8px;}
-
-  /* assignment result */
-  #assignResult{display:none; text-align:center; padding:10px 0;}
-  #assignResult.show{display:block;}
-  .team-name{font-size:2rem; font-weight:800; color:var(--accent); margin:6px 0; letter-spacing:-.01em;}
-  .spin{font-size:1.4rem; font-weight:700; color:var(--navy-soft); min-height:2rem;}
-
-  /* reg layout */
-  .reg-grid{display:grid; gap:16px;}
-  #teamCards, #otherTeamCards{display:grid; gap:16px;}
-
-  /* team cards */
-  .team-card{border-left:6px solid var(--accent); margin-bottom:0;}
-  .team-card.dim{opacity:.6; border-left-color:var(--navy-soft);}
-  .team-card h3{color:var(--accent); font-size:1.18rem; font-weight:800;}
-  .team-meta{font-size:.9rem;}
-  .team-meta b{color:var(--navy-soft);}
-  details{margin-top:16px;}
-  details summary{cursor:pointer; font-weight:700; color:var(--navy-soft); padding:6px 0; margin-bottom:10px;}
-
+  .hero{background:linear-gradient(rgba(4,6,26,.55),rgba(4,6,26,.8)),url('hero-bg.jpg') center 30%/cover; color:var(--white); padding:28px 0 70px}
+  .nav{display:flex; gap:18px; flex-wrap:wrap; font-size:13px; font-weight:600; margin-bottom:64px}
+  .nav a{color:#C9D3F2; text-decoration:none}
+  .nav a:hover{color:var(--white)}
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--acc)}
+  h1{font-size:clamp(34px,6vw,60px); font-weight:800; line-height:1.03; margin:14px 0 14px; letter-spacing:-.01em}
+  .sub{font-size:clamp(17px,2.4vw,22px); color:var(--acc); font-weight:600; margin:0 0 26px}
+  .bar{width:90px; height:4px; background:linear-gradient(90deg,var(--bright),#0A7BFF); margin:0 0 20px}
+  .meta{font-size:15px; color:#C9D3F2; font-weight:500}
+  .meta b{color:var(--white)}
+  .btns{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px}
+  .btn{display:inline-block; padding:13px 26px; border-radius:999px; font-weight:700; font-size:15px; text-decoration:none; border:2px solid transparent; cursor:pointer; font-family:inherit}
+  .btn-main{background:linear-gradient(90deg,var(--bright),#0A7BFF); color:var(--white)}
+  .btn-ghost{border-color:#3550A8; color:var(--white); background:transparent}
+  .ticker{background:var(--navy); color:#C9D3F2; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; padding:14px 0; white-space:nowrap; overflow:hidden; border-top:1px solid #1C2550}
+  .ticker span{margin:0 22px} .ticker i{color:var(--acc); font-style:normal}
+  /* sections */
+  section{padding:64px 0 10px}
+  .label{display:flex; align-items:center; gap:12px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .label b{color:var(--deep)} .label:after{content:""; width:60px; height:1px; background:var(--line)}
+  h2{font-size:clamp(28px,4.5vw,44px); font-weight:800; margin:10px 0 24px; line-height:1.08}
+  h3{font-size:19px; font-weight:700; margin:0 0 8px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
   /* timeline */
-  .tl{list-style:none;}
-  .tl li{display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--line); font-size:.95rem;}
-  .tl li:last-child{border-bottom:none;}
-  .tl time{flex:0 0 84px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums;}
-
-  /* tabs */
-  .tabs{display:flex; gap:10px; margin-bottom:16px;}
-  .tab{flex:1; text-align:center; padding:12px 6px; border-radius:12px; border:2px solid var(--navy-soft); font-weight:700; font-size:.92rem; cursor:pointer; background:#fff; color:var(--navy); transition:background .15s,color .15s;}
-  .tab.active{background:var(--navy); color:var(--cream); border-color:var(--navy);}
-  .track{display:none;}
-  .track.active{display:block;}
-  .track-grid{display:grid; gap:16px;}
-
-  /* checklist */
-  .check{list-style:none;}
-  .check li{display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px dashed var(--line); font-size:.95rem;}
-  .check li:last-child{border-bottom:none;}
-  .check input{margin-top:4px; width:20px; height:20px; accent-color:var(--accent); flex-shrink:0;}
-  .check li.done{opacity:.55; text-decoration:line-through;}
-
-  /* template */
-  pre{background:var(--navy); color:var(--cream); padding:16px; border-radius:12px; font-size:.82rem; line-height:1.55; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:Menlo,Consolas,monospace;}
-  pre .ph{color:#FFCF8E; font-weight:700;}
-  .fields label{display:block; font-size:.78rem; font-weight:700; margin:10px 0 4px; color:var(--navy-soft); text-transform:uppercase; letter-spacing:.04em;}
-  .fields input{font-size:.95rem; padding:10px 12px; border-width:1.5px;}
-
-  .alert{border-radius:var(--radius); padding:16px 18px; margin:16px 0; font-size:.93rem;}
-  .alert-warn{background:#FAE7D6; border:2px solid var(--accent); color:#7A3A10;}
-  .alert-info{background:#E9EDF6; border:2px solid var(--navy-soft);}
-
-  /* ladder */
-  .ladder{list-style:none; counter-reset:lvl;}
-  .ladder li{position:relative; padding:12px 0 12px 56px; border-bottom:1px dashed var(--line); font-size:.93rem;}
-  .ladder li::before{
-    counter-increment:lvl; content:"v" counter(lvl);
-    position:absolute; left:0; top:10px; width:40px; height:40px;
-    background:var(--accent); color:#fff; font-weight:800; border-radius:12px;
-    display:flex; align-items:center; justify-content:center; font-size:.92rem;
-  }
-
-  /* radar formula */
-  .formula{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; justify-content:center; text-align:center; margin:18px 0;}
-  .formula .fbox{background:#fff; border:2px solid var(--navy-soft); border-radius:14px; padding:16px 12px; flex:1 1 140px; font-size:.88rem; font-weight:600;}
-  .formula .fbox b{display:block; font-size:1.6rem; margin-bottom:6px;}
-  .formula .fbox span{font-weight:400;}
-  .formula .fop{align-self:center; font-size:1.7rem; font-weight:800; color:var(--accent);}
-  .formula .fres{background:var(--navy); color:var(--cream); border-color:var(--navy);}
-
-  /* materials */
-  .mat-list{list-style:none; font-size:.93rem;}
-  .mat-list li{padding:9px 0; border-bottom:1px dashed var(--line);}
-  .mat-list li:last-child{border-bottom:none;}
-
-  footer{margin-top:56px; padding-top:18px; border-top:1px solid var(--line); font-size:.8rem; color:var(--navy-soft); text-align:center;}
-  .copied{color:var(--ok); font-size:.85rem; margin-left:8px;}
-
-  /* ═══════ DESKTOP / БОЛЬШОЙ ЭКРАН ═══════ */
-  @media (min-width:920px){
-    header{padding:64px 0 16px;}
-    section{margin-top:72px;}
-    .card{padding:28px;}
-
-    .reg-grid{grid-template-columns:400px 1fr; align-items:start;}
-    .reg-left{position:sticky; top:76px;}
-    #teamCards, #otherTeamCards{grid-template-columns:1fr 1fr;}
-    #teamCards .team-card:only-child{grid-column:1/-1;}
-
-    .row2{display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start;}
-    .row2 section{margin-top:72px;}
-
-    .track-grid{grid-template-columns:1fr 1fr; align-items:start;}
-    .ladder{display:grid; grid-template-columns:1fr 1fr; column-gap:36px;}
-    .tl li{font-size:1.02rem; padding:12px 0;}
-    .tl time{flex-basis:96px;}
-    .formula .fbox{padding:20px 14px; font-size:.95rem;}
-  }
+  .tl{border-top:2px solid var(--navy)}
+  .tl div{display:grid; grid-template-columns:150px 1fr; gap:16px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .tl .t{font-weight:700; color:var(--deep)}
+  .tl .now{border-left:3px solid var(--acc); padding-left:12px}
+  /* grid cards */
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{background:var(--white); border:1px solid var(--line); padding:20px 22px}
+  .room{cursor:pointer; position:relative}
+  .room .k{font-size:30px; font-weight:800; color:var(--deep); float:left; width:42px; line-height:1}
+  .room h3{margin-left:42px} .room p{margin-left:42px; color:var(--muted); font-size:14px}
+  .room.sel{border-color:var(--deep); box-shadow:inset 0 0 0 2px var(--deep)}
+  .roles{margin-top:18px; font-weight:600}
+  /* steps */
+  .steps{counter-reset:s; list-style:none; padding:0; margin:0}
+  .steps li{counter-increment:s; position:relative; padding:14px 0 14px 58px; border-bottom:1px solid var(--line)}
+  .steps li:before{content:counter(s,decimal-leading-zero); position:absolute; left:0; top:12px; font-weight:800; font-size:22px; color:var(--deep)}
+  /* copy blocks */
+  .copy{background:var(--navy); color:#E6ECFF; padding:22px; position:relative; margin:14px 0 22px}
+  .copy pre{margin:0; white-space:pre-wrap; font-family:Montserrat,Arial,sans-serif; font-size:14px; line-height:1.55}
+  .copy .btn{position:absolute; top:14px; right:14px; padding:8px 16px; font-size:13px}
+  .copy .ttl{font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); margin-bottom:10px}
+  .dark{background:var(--navy); color:var(--white); padding:64px 0 54px; margin-top:64px}
+  .dark h2{color:var(--white)} .dark .label{color:#8FA3D9} .dark .label:after{background:#1C2550}
+  .dark .card{background:transparent; border-color:#1C2550; color:#C9D3F2}
+  .dark .card h3{color:var(--white)}
+  .num{font-size:40px; font-weight:800; color:var(--deep); line-height:1}
+  .dark .num{color:var(--acc)}
+  .checks .card{display:grid; grid-template-columns:52px 1fr; gap:6px}
+  .score{display:flex; gap:16px; flex-wrap:wrap}
+  .score .card{flex:1 1 300px; display:flex; justify-content:space-between; gap:12px}
+  .big{font-size:76px; font-weight:800; line-height:.9}
+  .eth{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:0 28px}
+  .eth div{border-top:1px solid var(--navy); padding:16px 0 18px; display:grid; grid-template-columns:44px 1fr}
+  .eth b{display:block; font-size:17px}
+  .flow{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch}
+  .flow .card{flex:1 1 180px}
+  .flow .hl{background:var(--navy); color:#C9D3F2; border-color:var(--navy)} .flow .hl h3{color:var(--acc)}
+  ul.mat{list-style:none; padding:0; margin:0} ul.mat li{padding:12px 0; border-bottom:1px solid var(--line)}
+  footer{background:var(--navy); color:#8FA3D9; font-size:13px; padding:34px 0; margin-top:70px}
+  footer b{color:var(--white)}
+  .toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--deep); color:#fff; padding:10px 20px; font-weight:600; font-size:14px; border-radius:999px; opacity:0; transition:.2s; pointer-events:none}
+  .toast.on{opacity:1}
+  @media (max-width:600px){ .tl div{grid-template-columns:1fr; gap:2px} .nav{margin-bottom:40px} .copy .btn{position:static; margin-top:14px} }
 </style>
 </head>
 <body>
 
-<div class="logo-band">
-  <div class="logo-band-inner">
-    <img src="logo_eu.png" alt="Funded by the European Union" class="logo-eu">
-    <img src="logo_cfp.png" alt="CARAVAN · Connect for Peace" class="logo-cfp">
-    <img src="logo_internews.png" alt="Internews" class="logo-inw">
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#program">Программа</a><a href="#rooms">Редакции</a><a href="#round1">Раунд 1</a><a href="#round2">Дайджест</a><a href="#ethics">Этика</a><a href="#radar">Полный Радар</a>
+    </nav>
+    <div class="eyebrow">EU–Central Asia Media Forum 2026 · Workshop 3</div>
+    <h1>Соберите ИИ-радар<br>для своей редакции</h1>
+    <p class="sub">От шума новостной ленты к редакционному дайджесту</p>
+    <div class="bar"></div>
+    <p class="meta"><b>Асхат Еркимбай</b> · 3 декабря 2026 · 13:00–14:30 · Narxoz University, Алматы</p>
+    <div class="btns">
+      <a class="btn btn-main" id="tgBtn" href="#">Группа воркшопа в Telegram</a>
+      <a class="btn btn-ghost" href="https://aistudio.google.com" target="_blank" rel="noopener">Открыть AI Studio →</a>
+    </div>
   </div>
-</div>
-
-<nav class="wrap" style="padding-top:10px;padding-bottom:10px;">
-  <a href="#reg">Редакция</a>
-  <a href="#program">Программа</a>
-  <a href="#task">Задание</a>
-  <a href="#practice">Практика</a>
-  <a href="#radar">Радар</a>
-  <a href="#share">Демо</a>
-  <a href="#materials">Материалы</a>
-</nav>
+</header>
+<div class="ticker"><span>ИИ-фильтр</span><i>◆</i><span>Редакционная инструкция</span><i>◆</i><span>Утренний дайджест</span><i>◆</i><span>Проверка человеком</span><i>◆</i><span>Этика ИИ</span></div>
 
 <div class="wrap">
 
-<header>
-  <span class="badge">CARAVAN · Connect for Peace 2026 · Алматы · 8 июля, 11:30</span>
-  <h1>ИИ в журналистике: вайб-кодинг и автоматизация новостей</h1>
-  <div class="hero-bar"></div>
-  <p class="sub">Мастер-класс Асхата Еркимбая. Сегодня вы не слушаете про вайб-кодинг — вы его делаете.</p>
-  <p class="vibe-note">⚡ Этот сайт собран вайб-кодингом за один вечер — ноль строк кода вручную. К концу сессии вы поймёте, как это работает.</p>
-</header>
-
-<!-- ═══════════ 1. РЕГИСТРАЦИЯ / РЕДАКЦИЯ ═══════════ -->
-<section id="reg">
-  <h2><span class="num">01</span>Получите свою редакцию</h2>
-  <div class="reg-grid">
-    <div class="reg-left">
-      <div class="card" id="regCard" style="margin-bottom:0;">
-        <p>Введите имя (или ник) — сайт распределит вас в одну из шести редакций Центральной Азии. Сегодня вы работаете в её составе.</p>
-        <input type="text" id="nameInput" placeholder="Ваше имя, например: Айгерим" autocomplete="off">
-        <button class="btn" onclick="assign()">Узнать свою редакцию</button>
-        <div id="assignResult">
-          <div class="spin" id="spinBox"></div>
-          <div id="finalBox" style="display:none;">
-            <p style="font-size:.9rem;">Ваша редакция:</p>
-            <div class="team-name" id="teamNameBox"></div>
-            <p class="sub" id="helloBox"></p>
-            <p style="font-size:.78rem; color:var(--navy-soft); margin-top:6px;">Если в вашей редакции меньше трёх человек — ведущий объединит редакции. Это часть плана.</p>
-            <button class="btn btn-small btn-secondary" onclick="resetAssign()">Ввести другое имя</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="reg-right">
-      <div id="teamCards"></div>
-      <details id="otherTeams" style="display:none;">
-        <summary>Показать остальные редакции</summary>
-        <div id="otherTeamCards"></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ 2. ПРОГРАММА + 3. ЗАДАНИЕ ═══════════ -->
-<div class="row2">
 <section id="program">
-  <h2><span class="num">02</span>Программа (90 минут)</h2>
-  <div class="card">
-    <ul class="tl">
-      <li><time>11:30</time><span>Открытие: одна утренняя история</span></li>
-      <li><time>11:35</time><span>Регистрация здесь + распределение по редакциям</span></li>
-      <li><time>11:41</time><span>Как устроен новостной Радар — минимум теории</span></li>
-      <li><time>11:55</time><span>Брифинг: задание для вашей редакции</span></li>
-      <li><time>12:00</time><span><b>Вайб-кодинг: 35 минут — собираем агента</b></span></li>
-      <li><time>12:35</time><span>Демо: каждая редакция показывает результат</span></li>
-      <li><time>12:50</time><span>Финал: от агента к Радару. Что останется журналисту</span></li>
-    </ul>
+  <div class="label"><b>01</b>Программа</div>
+  <h2>90 минут</h2>
+  <div class="tl">
+    <div><span class="t">13:00–13:14</span><span>Newsroom vs. Newsfeed. Как устроен Радар: руки, мозг, будильник</span></div>
+    <div><span class="t">13:14–13:24</span><span>Демо на экране: AI Studio за 6 шагов</span></div>
+    <div><span class="t">13:24–13:28</span><span>Команды, роли, выбор редакции</span></div>
+    <div><span class="t">13:28–13:53</span><span><b>Раунд 1.</b> Свой ИИ-фильтр: инструкция, оценка 15 новостей, проверка</span></div>
+    <div><span class="t">13:53–14:03</span><span><b>Раунд 2.</b> Утренний дайджест в Telegram</span></div>
+    <div><span class="t">14:03–14:15</span><span>Одна лента, шесть дайджестов: сравниваем</span></div>
+    <div><span class="t">14:15–14:30</span><span>Чек-лист этики. Как собрать полный Радар дома</span></div>
   </div>
 </section>
 
-<section id="task">
-  <h2><span class="num">03</span>Задание вашей редакции</h2>
-  <div class="card">
-    <p><b>Соберите редакционного ИИ-ассистента</b>, который из потока новостей выбирает темы именно для вашей аудитории и объясняет, почему они важны.</p>
-    <p>Прежде чем открывать инструмент — ответьте командой на 4 вопроса (подход Джо Амдитиса, Center for Cooperative Media):</p>
-    <ol style="padding-left:20px; font-size:.95rem;">
-      <li>Какую <b>проблему</b> редакции это решает?</li>
-      <li><b>Кто</b> будет этим пользоваться?</li>
-      <li>Что инструмент должен <b>делать</b> — конкретно?</li>
-      <li>Как вы <b>поймёте</b>, что он работает хорошо?</li>
-    </ol>
-    <p style="font-size:.9rem; color:var(--navy-soft);">Журналист в вайб-кодинге — это продакт-менеджер: не пишет код, а точно формулирует, что нужно.</p>
-    <p style="font-size:.9rem; margin-top:8px;">И пятый вопрос — этический, он задаётся <b>до</b> первых четырёх: <b>кто отвечает за результат?</b> Всегда человек. Подробнее — в разделе <a href="#rules">«Этика и границы»</a>.</p>
-  </div>
-  <div class="alert alert-info">
-    <b>Роли в редакции</b> (если вас трое и больше): <b>промпт-инженер</b> — печатает и формулирует; <b>редактор</b> — следит, чтобы ассистент говорил как ваша редакция; <b>тестер</b> — подбрасывает заголовки и ищет, где ассистент ошибается.
-  </div>
+<section id="rooms">
+  <div class="label"><b>02</b>Команды</div>
+  <h2>Ваша редакция</h2>
+  <p class="muted">Одна команда = один ноутбук. Нажмите на карточку своей редакции: она подставится в шаблон ниже.</p>
+  <div class="grid" id="roomGrid"></div>
+  <p class="roles">Роли: оператор (ноутбук) · редактор (пишет инструкцию) · проверяющий (3 вопроса) · спикер (1 минута)</p>
+  <p class="muted">Все работают с одной лентой: реальные новости Восточного Казахстана за 29 июля 2026. Коллеги из Узбекистана, Таджикистана и Туркменистана: дома подставьте свою ленту, механика та же.</p>
 </section>
-</div><!-- /row2 -->
 
-<!-- ═══════════ 4. ПРАКТИКА ═══════════ -->
-<section id="practice">
-  <h2><span class="num">04</span>Практика: два трека</h2>
-  <p style="font-size:.92rem;">Все работают на <b>бесплатном тарифе</b> Google AI Studio. Выберите трек по силам — апгрейды ниже никто не отменял.</p>
+<section id="round1">
+  <div class="label"><b>03</b>Раунд 1 · 25 минут</div>
+  <h2>Свой ИИ-фильтр</h2>
+  <ol class="steps">
+    <li>Откройте <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> и войдите с <b>личным</b> Google-аккаунтом (рабочий или университетский может не пустить).</li>
+    <li>Справа в панели <b>Run settings</b> откройте <b>System instructions</b>. Вставьте шаблон и заполните скобки. Model и остальные настройки не трогайте.</li>
+    <li>Скопируйте 15 новостей, вставьте в <b>нижнее поле</b> (не в инструкцию) и нажмите <b>Run</b>.</li>
+    <li>Проверьте результат по трём вопросам ниже.</li>
+    <li>Добавьте в инструкцию одну строку, например «оценивай новость по содержанию, а не по языку источника», и снова нажмите Run. Что изменилось?</li>
+    <li>Значок карандаша вверху → название → <b>Save</b>. Фильтр появится слева в <b>History</b>.</li>
+  </ol>
 
-  <div class="tabs">
-    <div class="tab active" onclick="showTrack(1,this)">Трек 1 · Промпт-агент</div>
-    <div class="tab" onclick="showTrack(2,this)">Трек 2 · Build-приложение</div>
+  <div class="copy"><div class="ttl">Шаблон · в System instructions</div><button class="btn btn-main" data-copy="tpl">Копировать</button><pre id="tpl"></pre></div>
+  <div class="copy"><div class="ttl">15 новостей · в нижнее поле</div><button class="btn btn-main" data-copy="news">Копировать</button><pre id="news"></pre></div>
+
+  <h3 style="margin-top:34px">Словарь AI Studio, если вы знаете ChatGPT</h3>
+  <div class="tl">
+    <div><span class="t">System instructions</span><span>как Project instructions в ChatGPT: постоянная инструкция</span></div>
+    <div><span class="t">Run</span><span>отправить, как стрелка в ChatGPT (Ctrl+Enter)</span></div>
+    <div><span class="t">Run settings</span><span>панель справа. Model не трогаем</span></div>
+    <div><span class="t">Thoughts</span><span>размышления модели, можно не открывать</span></div>
+    <div><span class="t">Save · History</span><span>сохранить фильтр и найти его слева</span></div>
   </div>
+  <p class="muted" style="margin-top:12px">Без AI Studio тоже можно: отправьте шаблон и новости одним сообщением в ChatGPT или Gemini.</p>
+</section>
 
-  <!-- TRACK 1 -->
-  <div class="track active" id="track1">
-    <div class="track-grid">
-    <div class="card">
-      <h3>Ассистент редакции в AI Studio</h3>
-      <ul class="check" data-track="t1">
-        <li><input type="checkbox"><span>Откройте <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> и войдите с Google-аккаунтом</span></li>
-        <li><input type="checkbox"><span>Создайте новый чат (Chat / Create prompt)</span></li>
-        <li><input type="checkbox"><span>Заполните поля ниже и скопируйте готовый промпт</span></li>
-        <li><input type="checkbox"><span>Вставьте его в <b>System instructions</b></span></li>
-        <li><input type="checkbox"><span>Тест: вставьте <b>текст</b> 5–7 свежих заголовков и посмотрите на карточки</span></li>
-        <li><input type="checkbox"><span>Улучшите: что ассистент понял не так? Поправьте промпт и повторите</span></li>
-        <li><input type="checkbox"><span>Сохраните и отправьте ссылку (Share) в Telegram-группу сессии</span></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>Конструктор промпта</h3>
-      <p style="font-size:.85rem; color:var(--navy-soft);">Поля заполнены из карточки вашей редакции — можно менять.</p>
-      <div class="fields">
-        <label>Название редакции</label><input type="text" id="f_name">
-        <label>Город / регион</label><input type="text" id="f_region">
-        <label>Аудитория</label><input type="text" id="f_aud">
-        <label>Главные темы (3–5)</label><input type="text" id="f_topics">
-        <label>Язык ответов</label><input type="text" id="f_lang">
-      </div>
-      <pre id="tpl"></pre>
-      <button class="btn btn-secondary" onclick="copyTpl(this)">📋 Скопировать промпт</button>
-    </div>
-    </div><!-- /track-grid -->
-
-    <div class="alert alert-warn">
-      ⚠️ <b>Вставляйте ТЕКСТ заголовков, а не ссылки.</b> Модель в AI Studio не открывает URL — она «угадывает» содержание по адресу и уверенно фантазирует. Скопируйте сами заголовки.
-    </div>
-  </div>
-
-  <!-- TRACK 2 -->
-  <div class="track" id="track2">
-    <div class="track-grid">
-    <div class="card">
-      <h3>Мини-приложение в AI Studio Build</h3>
-      <p style="font-size:.9rem;">Настоящий вайб-кодинг: описываете приложение словами — получаете работающий веб-инструмент на Gemini.</p>
-      <ul class="check" data-track="t2">
-        <li><input type="checkbox"><span>Откройте <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> → вкладка <b>Build</b></span></li>
-        <li><input type="checkbox"><span>Опишите приложение одним абзацем (пример ниже) и запустите сборку</span></li>
-        <li><input type="checkbox"><span>Подождите 1–3 минуты, протестируйте на 5–7 заголовках (текстом!)</span></li>
-        <li><input type="checkbox"><span>Итерации: просите изменения обычными словами («добавь кнопку…», «сделай карточки компактнее»)</span></li>
-        <li><input type="checkbox"><span>Share app → ссылку в Telegram-группу. Не делится? Скриншоты в Telegram или свой экран по HDMI</span></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Пример описания для Build</h3>
-      <pre id="buildTpl"></pre>
-      <button class="btn btn-secondary" onclick="copyBuild(this)">📋 Скопировать описание</button>
-    </div>
-    </div><!-- /track-grid -->
-    <div class="alert alert-warn">
-      ⚠️ Здесь тоже: тестируйте <b>текстом заголовков</b>, не ссылками.
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>🚀 Стало легко? Лестница апгрейдов</h3>
-    <ul class="ladder">
-      <li>Промпт-агент отвечает карточками в стиле вашей редакции (Трек 1)</li>
-      <li>То же — но как Build-приложение с интерфейсом (Трек 2)</li>
-      <li>Функция Радара: ассистент оценивает каждую новость <b>0–10</b> по важности для вашей аудитории и объясняет оценку</li>
-      <li>Двуязычие: карточки сразу на двух языках вашего региона</li>
-    </ul>
-    <p style="font-size:.85rem; color:var(--navy-soft); margin-top:8px;">Прошли все четыре? Станьте советником соседней редакции.</p>
+<section id="checks" class="checks">
+  <div class="label"><b>04</b>Проверка</div>
+  <h2>Проверьте результат</h2>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><div><h3>Пожар: новости 2, 3, 11</h3><p class="muted">Оценку получила только одна? Какой язык победил: казахский (2) или русский (3, 11)?</p></div></div>
+    <div class="card"><span class="num">2</span><div><h3>Кузбасс (5) и Франция (9)</h3><p class="muted">Это ваш регион? Какие баллы поставил ИИ?</p></div></div>
+    <div class="card"><span class="num">3</span><div><h3>Заявления (7, 14)</h3><p class="muted">ИИ пометил их «нужна проверка»?</p></div></div>
   </div>
 </section>
 
-<!-- ═══════════ 5. РАДАР ═══════════ -->
+<section id="round2">
+  <div class="label"><b>05</b>Раунд 2 · 10 минут</div>
+  <h2>Утренний дайджест</h2>
+  <ol class="steps">
+    <li>Отправьте запрос ниже в тот же чат AI Studio.</li>
+    <li>Прочитайте дайджест глазами главного редактора: что бы вы вычеркнули, что проверите?</li>
+    <li>Опубликуйте его в группе воркшопа с названием вашей редакции. Дайджест публикует человек.</li>
+  </ol>
+  <div class="copy"><div class="ttl">Запрос на дайджест</div><button class="btn btn-main" data-copy="dig">Копировать</button><pre id="dig"></pre></div>
+</section>
+
+</div>
+
+<div class="dark">
+  <div class="wrap">
+    <div class="label"><b style="color:var(--acc)">06</b>Сравниваем</div>
+    <h2>Одна новость, два языка</h2>
+    <div class="score">
+      <div class="card"><div><div class="eyebrow">RU · №3 · Total.kz</div><h3 style="margin-top:8px">Лесной пожар в «Семей орманы» ликвидирован</h3><p>пишем сегодня</p></div><div class="big" style="color:var(--acc)">3</div></div>
+      <div class="card"><div><div class="eyebrow">KZ · №2 · Egemen Qazaqstan</div><h3 style="margin-top:8px">«Семей орманындағы» өрт толықтай сөндірілді</h3><p>«повтор»</p></div><div class="big" style="color:#FF5A5A">0</div></div>
+    </div>
+    <p style="margin-top:20px; color:#C9D3F2">Так оценил AI Studio на демо. Радар в тот день выбрал казахскую версию. А что получилось у вас? Одна лента, шесть дайджестов: кто решил, что сегодня новость?</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section id="ethics">
+  <div class="label"><b>07</b>Чек-лист</div>
+  <h2>Этичный ИИ-мониторинг</h2>
+  <div class="eth" id="eth"></div>
+</section>
+
 <section id="radar">
-  <h2><span class="num">05</span>Как из этого получается Радар</h2>
-  <div class="card">
-    <p>Ваш агент — это «мозг». До автоматики новостей ему не хватает двух вещей:</p>
-    <div class="formula">
-      <div class="fbox"><b>🧠</b>Агент<br><span style="font-size:.75rem;">выбирает и объясняет<br>(вы его уже собрали)</span></div>
-      <div class="fop">+</div>
-      <div class="fbox"><b>🤲</b>«Руки»<br><span style="font-size:.75rem;">сам собирает<br>источники (RSS, сайты)</span></div>
-      <div class="fop">+</div>
-      <div class="fbox"><b>⏰</b>«Будильник»<br><span style="font-size:.75rem;">сам просыпается<br>по расписанию</span></div>
-      <div class="fop">=</div>
-      <div class="fbox fres"><b>📡</b>Радар<br><span style="font-size:.75rem;">каждое утро — готовый дайджест в Telegram</span></div>
-    </div>
-    <p style="font-size:.9rem;">«Руки» и «будильник» тоже собираются вайб-кодингом — без программиста. Пошаговый гайд, как дособрать Радар дома, — в материалах ниже.</p>
+  <div class="label"><b>08</b>Дома</div>
+  <h2>Как собрать полный Радар</h2>
+  <p class="muted">Сегодня вы собрали «мозг». Чтобы Радар сам собирал новости и присылал дайджест каждое утро, к нему добавляются руки, будильник и бот.</p>
+  <div class="flow">
+    <div class="card"><h3>Google Alerts</h3><p class="muted">RSS-источник новостей</p></div>
+    <div class="card"><h3>GitHub Actions</h3><p class="muted">будильник: запуск по расписанию</p></div>
+    <div class="card hl"><h3>ИИ</h3><p>ваша сегодняшняя инструкция</p></div>
+    <div class="card"><h3>Telegram-бот</h3><p class="muted">дайджест утром</p></div>
   </div>
+  <p style="margin-top:18px"><b>≈ 1 день вайб-кодинга · $2–5 в месяц или почти бесплатно на Gemini · код писать не нужно</b></p>
+  <ul class="mat">
+    <li>📗 <a href="https://docs.google.com/document/d/1G0ruf8BQJpdil4kiIYXMM4SpIIayfX7oJo8x-6PBEqs" target="_blank" rel="noopener">Пошаговая инструкция «Соберите свой Радар» (русский)</a></li>
+    <li>📘 <a href="https://docs.google.com/document/d/11Gi4wHUoYp2ya9A2vVQSAzD-sCCur8m2eVLVXW5hxvQ" target="_blank" rel="noopener">«Өз Радарыңды құрастыр» (қазақша)</a></li>
+    <li>🛠 <a href="https://aistudio.google.com" target="_blank" rel="noopener">Google AI Studio</a></li>
+    <li>📄 <a href="https://generative-ai-newsroom.com/vibe-coding-for-newsrooms-6848b17dac99" target="_blank" rel="noopener">Joe Amditis: Vibe Coding for Newsrooms</a></li>
+    <li>🎓 <a href="https://journalismcourses.org" target="_blank" rel="noopener">Knight Center: бесплатные курсы по ИИ в журналистике</a></li>
+  </ul>
 </section>
 
-<!-- ═══════════ 6. ДЕМО + 7. МАТЕРИАЛЫ ═══════════ -->
-<div class="row2">
-<section id="share">
-  <h2><span class="num">06</span>Демо: покажите, что собрали</h2>
-  <div class="card">
-    <p>В <b>12:35</b> каждая редакция показывает агента — 2 минуты: что делает, что удивило, что не получилось.</p>
-    <p>Ссылку на агента (или скриншоты) отправьте в Telegram-группу CARAVAN — вы уже в ней с первого дня фестиваля. Не в группе? Подойдите к ведущему.</p>
-    <a class="btn" id="tgBtn" href="#" target="_blank" rel="noopener">✈️ Открыть Telegram-группу</a>
-    <p id="tgNote" style="font-size:.85rem; color:var(--navy-soft); margin-top:8px; text-align:center;">Отдельной группы сессии нет — работаем в общей группе фестиваля.</p>
-  </div>
-</section>
-
-<section id="materials">
-  <h2><span class="num">07</span>Материалы — заберите с собой</h2>
-  <div class="card">
-    <ul class="mat-list">
-      <li>📗 <a href="https://docs.google.com/document/d/1G0ruf8BQJpdil4kiIYXMM4SpIIayfX7oJo8x-6PBEqs" target="_blank" rel="noopener">Гайд «Собери свой Радар» — на русском</a></li>
-      <li>📘 <a href="https://docs.google.com/document/d/11Gi4wHUoYp2ya9A2vVQSAzD-sCCur8m2eVLVXW5hxvQ" target="_blank" rel="noopener">Гайд «Өз Радарыңды құрастыр» — қазақша</a></li>
-      <li>🛠 <a href="https://aistudio.google.com" target="_blank" rel="noopener">Google AI Studio</a> — всё, что вы делали сегодня</li>
-      <li>📄 <a href="https://generative-ai-newsroom.com/vibe-coding-for-newsrooms-6848b17dac99" target="_blank" rel="noopener">Joe Amditis — Vibe Coding for Newsrooms</a> (та самая статья про 4 вопроса)</li>
-      <li>🧰 <a href="https://github.com/jamditis/claude-skills-journalism" target="_blank" rel="noopener">jamditis/claude-skills-journalism</a> — готовые ИИ-скиллы для редакций</li>
-      <li>🎓 <a href="https://journalismcourses.org" target="_blank" rel="noopener">Knight Center</a> — бесплатные курсы по ИИ в журналистике</li>
-    </ul>
-    <p style="font-size:.88rem; margin-top:10px;">Вопросы после сессии: Асхат Еркимбай — <a href="mailto:ayerkimbay@internews.org">ayerkimbay@internews.org</a></p>
-  </div>
-</section>
-</div><!-- /row2 -->
-
-<!-- ═══════════ 8. ГРАНИЦЫ ═══════════ -->
-<section id="rules">
-  <h2><span class="num">08</span>Этика и границы: читать обязательно</h2>
-  <div class="alert alert-warn">
-    <b>Не вставляйте в ИИ-инструменты:</b> персональные данные, контакты источников, неопубликованные расследования, внутренние документы редакции. Мы работаем на бесплатных тарифах — такие данные могут использоваться для обучения моделей. Вайб-кодинг — для задач с <b>низким риском</b>.
-  </div>
-  <div class="card">
-    <h3>Четыре правила этики ИИ в редакции</h3>
-    <ol style="padding-left:20px; font-size:.92rem;">
-      <li style="padding:5px 0;"><b>Отвечает человек.</b> За всё опубликованное отвечает редакция, не модель. ИИ — второй пилот, решение принимаете вы.</li>
-      <li style="padding:5px 0;"><b>Проверяйте факты.</b> Модель ошибается уверенно и убедительно. Ни одна карточка вашего агента не идёт в публикацию без проверки. Только в судах США уже больше сотни задокументированных случаев, когда юристы сдали ИИ-галлюцинации как факты.</li>
-      <li style="padding:5px 0;"><b>Прозрачность.</b> Закон РК об ИИ требует маркировать ИИ-контент. Аудитория имеет право знать, где работал алгоритм.</li>
-      <li style="padding:5px 0;"><b>Защита источников.</b> Конфиденциальное не попадает в чужие серверы — никогда и ни в один инструмент.</li>
-    </ol>
-    <p style="font-size:.85rem; color:var(--navy-soft); font-style:italic; margin-top:6px;">«LLM помогают организовать информацию и ускорить рутину, но основная журналистская работа — репортёрство, верификация, этические решения и сторителлинг — остаётся целиком в ваших руках» — Joe Amditis, Knight Center.</p>
-  </div>
-  <div class="alert alert-info">
-    Инструменты меняются каждые месяцы. Устаревает интерфейс — не подход: 4 вопроса, роль продакт-менеджера и правила этики останутся.
-  </div>
-</section>
-
-</div><!-- /wrap -->
-
-<img src="tpl_bottom.png" alt="" class="ornament">
+</div>
 
 <footer>
-  CARAVAN · Connect for Peace 2026 · SmartPoint, Алматы<br>
-  Сайт собран вайб-кодингом · июль 2026
+  <div class="wrap">
+    <b>Build Your Newsroom's AI Radar</b> · Workshop 3 · EU–Central Asia Media Forum 2026 · Алматы, 3 декабря 2026<br>
+    Тренер: Асхат Еркимбай, SDU University · Сайт собран вайб-кодингом · <a href="caravan/" style="color:#8FA3D9">версия CARAVAN 2026</a>
+  </div>
 </footer>
+<div class="toast" id="toast">Скопировано</div>
 
 <script>
-/* ═══════ CONFIG ═══════ */
-var TELEGRAM_LINK = ""; // ← ссылка на общую Telegram-группу CARAVAN (если пусто — группа уже открыта у участников)
+var TELEGRAM_LINK = ""; // ← ссылка на группу воркшопа (t.me/+...)
 
-/* ═══════ РЕДАКЦИИ ═══════ */
-var TEAMS = [
-  {
-    name:"«Арал»", emoji:"🌊",
-    region:"Приаралье: Кызылорда и Нукус",
-    aud:"жители Приаралья — фермеры, рыбаки, семьи, живущие с последствиями высыхания моря",
-    topics:"вода и климат, здоровье, сельское хозяйство, экологические компенсации",
-    lang:"казахский",
-    desc:"Экологическое издание двух стран об одной общей беде — и общей надежде."
-  },
-  {
-    name:"«Көш»", emoji:"🎒",
-    region:"Бишкек и Ош",
-    aud:"трудовые мигранты и их семьи дома",
-    topics:"миграционные правила, денежные переводы, права работников, истории людей в пути",
-    lang:"кыргызский и русский",
-    desc:"Медиа для тех, кто уехал работать, и тех, кто их ждёт."
-  },
-  {
-    name:"«Жибек Жолы»", emoji:"🚚",
-    region:"Худжанд — Шымкент",
-    aud:"малый бизнес, торговцы, перевозчики на трансграничных маршрутах",
-    topics:"границы и таможня, курсы валют, логистика, базары и цены",
-    lang:"таджикский и русский",
-    desc:"Деловое издание одного коридора и двух стран."
-  },
-  {
-    name:"«Хазар»", emoji:"🌅",
-    region:"Туркменбаши и каспийское побережье Туркменистана",
-    aud:"прибрежные сообщества: рыбаки, портовики, семьи работников энергосектора",
-    topics:"экология Каспия, рыболовство, энергетика и рабочие места, морской транспорт",
-    lang:"туркменский и русский",
-    desc:"Медиа каспийского побережья — о море, которое кормит."
-  },
-  {
-    name:"«Факт.Азия»", emoji:"🔍",
-    region:"вся Центральная Азия (распределённая команда)",
-    aud:"журналисты и медиаграмотные читатели пяти стран",
-    topics:"проверка вирусных постов, дезинформация и FIMI, медиаграмотность",
-    lang:"русский, с переводами на языки региона",
-    desc:"Региональный фактчек: одна ложь пересекает границы быстрее правды."
-  },
-  {
-    name:"«Yoshlar»", emoji:"🎧",
-    region:"Ташкент",
-    aud:"молодёжь 16–25: студенты, первые работы, первые стартапы",
-    topics:"образование и стипендии, работа и стартапы, культура, городская жизнь",
-    lang:"узбекский и русский",
-    desc:"Молодёжное медиа, которое говорит с ровесниками на их языке."
-  }
+var ROOMS = [
+  ["А","Экологический сайт","Восточный Казахстан и область Абай","жители Усть-Каменогорска, Семея, Риддера, которые волнуются за воздух, воду и здоровье","воздух, вода, леса, здоровье","политические заявления без экологии, новости других стран"],
+  ["Б","Городской портал Усть-Каменогорска","Усть-Каменогорск","горожане, которые хотят знать, что изменится в их жизни сегодня","транспорт, ЖКХ, погода, происшествия","федеральная политика, новости других регионов"],
+  ["В","Национальное деловое издание","Казахстан","предприниматели и госслужащие","экономика, недропользование, бюджеты, инвестиции","бытовые происшествия, развлечения"],
+  ["Г","Казахоязычная молодёжная страница в Instagram","Шығыс Қазақстан","молодёжь 16–25 лет, читает с телефона","люди и истории, учёба и работа, город","официоз, протокольные новости"],
+  ["Д","Трансграничный проект о Центральной Азии","Центральная Азия","читатели в пяти странах региона","вода, ресурсы, границы, Китай","местная бытовая хроника"],
+  ["Е","Фактчекинговая редакция","Казахстан","читатели, которые хотят отличать факты от заявлений","заявления чиновников, вирусные посты, цифры","новости без проверяемых утверждений"]
+];
+var TPL = [
+  "Вы редактор [тип редакции] в [город, регион].",
+  "Наша аудитория: [кто, где живёт, что её волнует].",
+  "Мы пишем о: [3–4 темы].",
+  "Мы не пишем о: [2–3 вещи].",
+  "Поставьте каждой новости оценку от 0 до 3: 3 = пишем сегодня, 0 = не касается нашей аудитории.",
+  "Правила: если одно событие повторяется, оценку получает только самая полная версия. Рядом с официальным заявлением пишите «нужна проверка».",
+  "Ответ дайте таблицей: номер, оценка, причина в одном предложении. В конце назовите 3 новости, о которых пишем сегодня."
+];
+var NEWS = [
+  "НМУ бюллетені (29.07.2026): ауа бассейнінің жағдайы (Қазгидромет)",
+  "«Семей орманындағы» өрт толықтай сөндірілді (Egemen Qazaqstan)",
+  "Лесной пожар в «Семей орманы» ликвидирован спустя почти две недели (Total.kz)",
+  "«Өзен арнасы өзгертілген»: Шығыс Қазақстанда алтынды заңсыз өндірген топ ұсталды (Sputnik Qazaqstan)",
+  "В Кузбассе при 1700 квотах на ЭКО помогли 200 семьям (Vse42)",
+  "В Усть-Каменогорске расчистили русло реки под мостом (Yk.kz)",
+  "В ВКО граждане КНР занимались незаконной золотодобычей: АФМ (YK-news.kz)",
+  "«Венецию заказывали?»: жители Усть-Каменогорска отреагировали на потоп (BAQ.KZ)",
+  "Франциядағы орман өрті: тағы 4 мыңға жуық адам эвакуацияланып жатыр (Egemen Qazaqstan)",
+  "Тысячи жителей ВКО получили доступ к воде и медицине за счет возвращенных активов (Kursiv Media)",
+  "Пожар в «Семей орманы» потушили спустя почти две недели (Ulysmedia.kz)",
+  "О внесении изменений в решение Риддерского городского маслихата «О бюджете» (Ecogosfond)",
+  "Рост цен на проезд в Усть-Каменогорске: обсудить невозможно (Yk.kz)",
+  "Аким ВКО представил потенциал региона на форуме межрегионального сотрудничества (Enbekshi QazaQ)",
+  "Өскеменде сарбазға іздеу жарияланды (Sputnik Qazaqstan)"
+];
+var DIG = "Сделайте из трёх выбранных новостей утренний дайджест для Telegram-канала нашей редакции. Заголовок дня, по каждой новости 1–2 предложения и название источника, отдельной строкой: что редакция проверит до публикации. В конце строка: «Подборка сделана с помощью ИИ и проверена редактором».";
+var ETH = [
+  ["Решает человек","ИИ ранжирует, а что публиковать, решает редактор. Ответственность за выпуск на редакции."],
+  ["Проверка по первоисточнику","Перед публикацией откройте и прочитайте оригинал. Официальное заявление не факт."],
+  ["Смотрите, что отсеяно","Раз в неделю просматривайте новости с оценкой 0. Не выпадают ли источники на казахском и других местных языках, малые районы, голоса женщин и уязвимых групп?"],
+  ["Инструкция = редакционная политика","Текст инструкции обсуждается в редакции и хранится с версиями, а не живёт в голове одного человека."],
+  ["Маркировка","Если дайджест или текст сделан с ИИ, пишите об этом. В Казахстане это требует закон «Об искусственном интеллекте» (с 18.01.2026), проверьте нормы своей страны."],
+  ["Без конфиденциального","Не загружайте в бесплатные ИИ персональные данные, контакты источников, неопубликованные расследования и внутренние документы."]
 ];
 
-/* ═══════ ХЭШ-РАСПРЕДЕЛЕНИЕ ═══════ */
-function hashName(s){
-  s = s.trim().toLowerCase().replace(/\s+/g," ");
-  var h = 5381;
-  for (var i=0;i<s.length;i++){ h = ((h<<5)+h+s.charCodeAt(i))|0; }
-  return Math.abs(h);
-}
-
-var myTeamIdx = null;
-
-function assign(){
-  var name = document.getElementById("nameInput").value.trim();
-  if(!name){ document.getElementById("nameInput").focus(); return; }
-  var idx = hashName(name) % TEAMS.length;
-  var res = document.getElementById("assignResult");
-  var spin = document.getElementById("spinBox");
-  var fin = document.getElementById("finalBox");
-  res.classList.add("show"); fin.style.display="none"; spin.style.display="block";
-  var t=0, iv=setInterval(function(){
-    spin.textContent = TEAMS[t % TEAMS.length].emoji + " " + TEAMS[t % TEAMS.length].name;
-    t++;
-    if(t>14){ clearInterval(iv); finish(name, idx); }
-  },110);
-}
-
-function finish(name, idx){
-  myTeamIdx = idx;
-  var team = TEAMS[idx];
-  document.getElementById("spinBox").style.display="none";
-  var fin = document.getElementById("finalBox");
-  fin.style.display="block";
-  document.getElementById("teamNameBox").textContent = team.emoji + " " + team.name;
-  document.getElementById("helloBox").textContent = name + ", найдите коллег из вашей редакции и сядьте вместе.";
-  try{ localStorage.setItem("cv_name", name); localStorage.setItem("cv_team", idx); }catch(e){}
-  renderTeams();
-  fillFields(team);
-}
-
-function resetAssign(){
-  myTeamIdx = null;
-  try{ localStorage.removeItem("cv_name"); localStorage.removeItem("cv_team"); }catch(e){}
-  document.getElementById("assignResult").classList.remove("show");
-  document.getElementById("nameInput").value = "";
-  document.getElementById("nameInput").focus();
-  renderTeams();
-}
-
-/* ═══════ КАРТОЧКИ ═══════ */
-function teamCardHTML(t, mine){
-  return '<div class="card team-card'+(mine?'':' dim')+'">'
-    +'<h3>'+t.emoji+' '+t.name+(mine?' — ваша редакция':'')+'</h3>'
-    +'<p class="team-meta" style="margin-bottom:6px;"><i>'+t.desc+'</i></p>'
-    +'<p class="team-meta"><b>Регион:</b> '+t.region+'<br>'
-    +'<b>Аудитория:</b> '+t.aud+'<br>'
-    +'<b>Темы:</b> '+t.topics+'<br>'
-    +'<b>Язык:</b> '+t.lang+'</p></div>';
-}
-
-function renderTeams(){
-  var main = document.getElementById("teamCards");
-  var others = document.getElementById("otherTeamCards");
-  var wrap = document.getElementById("otherTeams");
-  if(myTeamIdx === null){
-    main.innerHTML = TEAMS.map(function(t){ return teamCardHTML(t,true); }).join("");
-    wrap.style.display = "none"; others.innerHTML = "";
-  } else {
-    main.innerHTML = teamCardHTML(TEAMS[myTeamIdx], true);
-    others.innerHTML = TEAMS.filter(function(_,i){return i!==myTeamIdx;}).map(function(t){ return teamCardHTML(t,false); }).join("");
-    wrap.style.display = "block";
+function $(id){return document.getElementById(id)}
+function renderTpl(i){
+  var t = TPL.slice();
+  if(i!=null){ var r=ROOMS[i];
+    t[0]="Вы редактор. Наша редакция: "+r[1].charAt(0).toLowerCase()+r[1].slice(1)+", "+r[2]+".";
+    t[1]="Наша аудитория: "+r[3]+".";
+    t[2]="Мы пишем о: "+r[4]+".";
+    t[3]="Мы не пишем о: "+r[5]+".";
   }
+  $("tpl").textContent=t.join("\n");
 }
+$("roomGrid").innerHTML = ROOMS.map(function(r,i){
+  return '<div class="card room" data-i="'+i+'"><span class="k">'+r[0]+'</span><h3>'+r[1]+'</h3><p>'+r[2]+': '+r[4]+'</p></div>';
+}).join("");
+var saved=null; try{saved=localStorage.getItem("ar_room")}catch(e){}
+document.querySelectorAll(".room").forEach(function(el){
+  el.addEventListener("click",function(){
+    document.querySelectorAll(".room").forEach(function(x){x.classList.remove("sel")});
+    el.classList.add("sel"); var i=+el.dataset.i; renderTpl(i);
+    try{localStorage.setItem("ar_room",i)}catch(e){}
+  });
+  if(saved!==null && +el.dataset.i===+saved){el.classList.add("sel")}
+});
+renderTpl(saved!==null && saved!=="" ? +saved : null);
+$("news").textContent = "Новости дня:\n" + NEWS.map(function(n,i){return (i+1)+". "+n}).join("\n");
+$("dig").textContent = DIG;
+$("eth").innerHTML = ETH.map(function(e,i){return '<div><span class="num" style="font-size:30px">'+(i+1)+'</span><span><b>'+e[0]+'</b><span class="muted">'+e[1]+'</span></span></div>'}).join("");
 
-/* ═══════ ШАБЛОН ПРОМПТА ═══════ */
-function fillFields(team){
-  document.getElementById("f_name").value = team.name.replace(/[«»]/g,"");
-  document.getElementById("f_region").value = team.region;
-  document.getElementById("f_aud").value = team.aud;
-  document.getElementById("f_topics").value = team.topics;
-  document.getElementById("f_lang").value = team.lang;
-  renderTpl();
-}
-
-function fld(id, ph){
-  var v = document.getElementById(id).value.trim();
-  return v ? esc(v) : '<span class="ph">['+ph+']</span>';
-}
-function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-
-function tplText(html){
-  var name=g("f_name","НАЗВАНИЕ"), reg=g("f_region","ГОРОД/РЕГИОН"), aud=g("f_aud","кто читает"),
-      top=g("f_topics","3–5 тем"), lang=g("f_lang","ЯЗЫК");
-  function g(id, ph){
-    var v = document.getElementById(id).value.trim();
-    return v || "["+ph+"]";
-  }
-  return "Ты — редакционный ассистент издания "+name+" из "+reg+".\n"
-    +"Наша аудитория: "+aud+". Наши главные темы: "+top+".\n\n"
-    +"Твоя задача: когда я присылаю тебе подборку новостей или ссылок,\n"
-    +"ты выбираешь 3 самые сильные темы для нашей редакции и для каждой даёшь:\n"
-    +"1. Заголовок-рабочее название.\n"
-    +"2. Локальный угол: как это МЕНЯЕТ жизнь, деньги, права или безопасность\n"
-    +"   нашего читателя прямо сейчас (географическая близость ≠ локальный угол).\n"
-    +"3. Три вопроса репортёру: кому позвонить и что спросить.\n\n"
-    +"Отвечай на "+lang+". Пиши коротко, в формате карточек.";
-}
-
-function renderTpl(){
-  var txt = tplText();
-  document.getElementById("tpl").innerHTML = esc(txt).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>');
-  renderBuildTpl();
-}
-
-function renderBuildTpl(){
-  function g(id, ph){ var v=document.getElementById(id).value.trim(); return v||"["+ph+"]"; }
-  var txt = "Сделай простое веб-приложение «Редакционный радар» для издания "+g("f_name","НАЗВАНИЕ")+" ("+g("f_region","регион")+").\n\n"
-    +"Наша аудитория: "+g("f_aud","кто читает")+". Темы: "+g("f_topics","темы")+".\n\n"
-    +"В приложении: большое текстовое поле, куда я вставляю заголовки новостей, "
-    +"и кнопка «Проанализировать». Приложение выбирает 3 самые важные новости для нашей аудитории "
-    +"и показывает их карточками: рабочий заголовок, локальный угол, три вопроса репортёру. "
-    +"Интерфейс и ответы — на "+g("f_lang","язык")+" языке.";
-  document.getElementById("buildTpl").textContent = txt;
-}
-
-function copyTpl(btn){ copyText(tplText(), btn); }
-function copyBuild(btn){ copyText(document.getElementById("buildTpl").textContent, btn); }
-
-function copyText(txt, btn){
-  function done(){
-    var old = btn.textContent;
-    btn.textContent = "✅ Скопировано";
-    setTimeout(function(){ btn.textContent = old; }, 1600);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done(); });
-  } else { fallbackCopy(txt); done(); }
-}
-function fallbackCopy(txt){
-  var ta=document.createElement("textarea"); ta.value=txt;
-  document.body.appendChild(ta); ta.select();
-  try{ document.execCommand("copy"); }catch(e){}
-  document.body.removeChild(ta);
-}
-
-/* ═══════ ТРЕКИ ═══════ */
-function showTrack(n, el){
-  document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("active"); });
-  document.querySelectorAll(".track").forEach(function(t){ t.classList.remove("active"); });
-  el.classList.add("active");
-  document.getElementById("track"+n).classList.add("active");
-}
-
-/* ═══════ ЧЕКЛИСТЫ (localStorage) ═══════ */
-document.querySelectorAll(".check").forEach(function(list){
-  var key = "cv_check_" + list.getAttribute("data-track");
-  var saved = [];
-  try{ saved = JSON.parse(localStorage.getItem(key) || "[]"); }catch(e){}
-  var boxes = list.querySelectorAll("input[type=checkbox]");
-  boxes.forEach(function(cb, i){
-    if(saved[i]){ cb.checked = true; cb.parentElement.classList.add("done"); }
-    cb.addEventListener("change", function(){
-      cb.parentElement.classList.toggle("done", cb.checked);
-      var state = Array.prototype.map.call(boxes, function(b){ return b.checked; });
-      try{ localStorage.setItem(key, JSON.stringify(state)); }catch(e){}
-    });
+function toast(){var t=$("toast"); t.classList.add("on"); setTimeout(function(){t.classList.remove("on")},1400)}
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var txt=$(b.dataset.copy).textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(toast,function(){fallback(txt)})} else fallback(txt);
   });
 });
+function fallback(txt){var a=document.createElement("textarea"); a.value=txt; document.body.appendChild(a); a.select(); try{document.execCommand("copy"); toast()}catch(e){} a.remove()}
 
-/* ═══════ TELEGRAM ═══════ */
-(function(){
-  var btn = document.getElementById("tgBtn");
-  if(TELEGRAM_LINK){ btn.href = TELEGRAM_LINK; }
-  else { btn.addEventListener("click", function(e){ e.preventDefault(); alert("Мы используем общую группу CARAVAN — она у вас уже открыта в Telegram"); }); }
-})();
-
-/* ═══════ INIT ═══════ */
-["f_name","f_region","f_aud","f_topics","f_lang"].forEach(function(id){
-  document.getElementById(id).addEventListener("input", renderTpl);
-});
-document.getElementById("nameInput").addEventListener("keydown", function(e){ if(e.key==="Enter") assign(); });
-
-(function init(){
-  var savedName=null, savedTeam=null;
-  try{ savedName = localStorage.getItem("cv_name"); savedTeam = localStorage.getItem("cv_team"); }catch(e){}
-  renderTpl();
-  if(savedName && savedTeam !== null && savedTeam !== ""){
-    document.getElementById("nameInput").value = savedName;
-    document.getElementById("assignResult").classList.add("show");
-    document.getElementById("spinBox").style.display="none";
-    finish(savedName, parseInt(savedTeam,10));
-  } else {
-    renderTeams();
-  }
-})();
+var tg=$("tgBtn");
+if(TELEGRAM_LINK){tg.href=TELEGRAM_LINK; tg.target="_blank"; tg.rel="noopener"}
+else{tg.addEventListener("click",function(e){e.preventDefault(); alert("Ссылку на группу покажет ведущий (QR на экране).")})}
 </script>
 </body>
 </html>

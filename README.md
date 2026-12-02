@@ -2,6 +2,8 @@
 
 **Live site:** https://urimtal.github.io/vibe/
 
+> **3 December 2026:** the root page now serves Workshop 3 of the EU–Central Asia Media Forum 2026 ("Build Your Newsroom's AI Radar", Narxoz University, Almaty). The original CARAVAN 2026 site is archived at [/caravan/](https://urimtal.github.io/vibe/caravan/); the description below refers to that version.
+
 🇬🇧 [English](#english) · 🇰🇿 [Қазақша](#қазақша)
 
 ---
