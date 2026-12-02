@@ -51,6 +51,13 @@
   .room h3{margin-left:42px} .room p{margin-left:42px; color:var(--muted); font-size:14px}
   .room.sel{border-color:var(--deep); box-shadow:inset 0 0 0 2px var(--deep)}
   .roles{margin-top:18px; font-weight:600}
+  .reg{background:var(--navy); color:#fff; padding:26px; margin-bottom:22px; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center}
+  .reg input{width:100%; padding:14px 16px; font:inherit; font-size:16px; border:1px solid #3550A8; background:#0B1030; color:#fff; margin:12px 0}
+  .reg .res{min-height:120px; display:flex; flex-direction:column; justify-content:center; border-left:1px solid #1C2550; padding-left:24px}
+  .reg .tk{font-size:64px; font-weight:800; color:var(--acc); line-height:1}
+  .reg .tn{font-size:22px; font-weight:800; margin:6px 0 4px}
+  .reg .hint{color:#C9D3F2; font-size:14px}
+  @media (max-width:700px){ .reg{grid-template-columns:1fr} .reg .res{border-left:0; padding-left:0; border-top:1px solid #1C2550; padding-top:18px} }
   /* steps */
   .steps{counter-reset:s; list-style:none; padding:0; margin:0}
   .steps li{counter-increment:s; position:relative; padding:14px 0 14px 58px; border-bottom:1px solid var(--line)}
@@ -123,7 +130,13 @@
 <section id="rooms">
   <div class="label"><b>02</b>Команды</div>
   <h2>Ваша редакция</h2>
-  <p class="muted">Одна команда = один ноутбук. Нажмите на карточку своей редакции: она подставится в шаблон ниже.</p>
+  <div class="reg">
+    <div><h3 style="color:#fff">Узнайте свою редакцию</h3><p class="hint">Введите имя: сайт распределит вас в одну из шести редакций.</p>
+      <input id="nameInput" type="text" placeholder="Ваше имя, например: Айгерим" autocomplete="off">
+      <button class="btn btn-main" id="assignBtn">Узнать редакцию</button></div>
+    <div class="res" id="res"><p class="hint">Здесь появится ваша редакция.</p></div>
+  </div>
+  <p class="muted">Найдите коллег с той же буквой и сядьте за один стол: одна команда = один ноутбук. Если в редакции меньше трёх человек, ведущий объединит команды. Карточку можно выбрать и вручную: она подставится в шаблон ниже.</p>
   <div class="grid" id="roomGrid"></div>
   <p class="roles">Роли: оператор (ноутбук) · редактор (пишет инструкцию) · проверяющий (3 вопроса) · спикер (1 минута)</p>
 </section>
@@ -288,16 +301,24 @@ function renderTpl(i){
 $("roomGrid").innerHTML = ROOMS.map(function(r,i){
   return '<div class="card room" data-i="'+i+'"><span class="k">'+r[0]+'</span><h3>'+r[1]+'</h3><p>'+r[2]+': '+r[4]+'</p></div>';
 }).join("");
+function hashName(s){ s=s.trim().toLowerCase().replace(/\s+/g," "); var h=5381; for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0} return Math.abs(h) }
+function selectRoom(i){ document.querySelectorAll(".room").forEach(function(x){x.classList.toggle("sel", +x.dataset.i===i)}); renderTpl(i); try{localStorage.setItem("ar_room",i)}catch(e){} }
+function showRes(name,i){ var r=ROOMS[i]; $("res").innerHTML='<span class="hint">'+name.replace(/[<>&]/g,"")+', ваша редакция:</span><span class="tk">'+r[0]+'</span><span class="tn">'+r[1]+'</span><span class="hint">'+r[2]+': '+r[4]+'</span>' }
+function assign(){ var name=$("nameInput").value.trim(); if(!name){$("nameInput").focus(); return}
+  var i=hashName(name)%ROOMS.length, t=0; var iv=setInterval(function(){ $("res").innerHTML='<span class="tk">'+ROOMS[t%6][0]+'</span><span class="tn">'+ROOMS[t%6][1]+'</span>'; t++;
+    if(t>12){ clearInterval(iv); showRes(name,i); selectRoom(i); try{localStorage.setItem("ar_name",name)}catch(e){} } },90) }
+$("assignBtn").addEventListener("click",assign);
+$("nameInput").addEventListener("keydown",function(e){ if(e.key==="Enter") assign() });
 var saved=null; try{saved=localStorage.getItem("ar_room")}catch(e){}
 document.querySelectorAll(".room").forEach(function(el){
   el.addEventListener("click",function(){
     document.querySelectorAll(".room").forEach(function(x){x.classList.remove("sel")});
-    el.classList.add("sel"); var i=+el.dataset.i; renderTpl(i);
-    try{localStorage.setItem("ar_room",i)}catch(e){}
+    selectRoom(+el.dataset.i);
   });
   if(saved!==null && +el.dataset.i===+saved){el.classList.add("sel")}
 });
 renderTpl(saved!==null && saved!=="" ? +saved : null);
+try{ var sn=localStorage.getItem("ar_name"); if(sn && saved!==null){ $("nameInput").value=sn; showRes(sn,+saved) } }catch(e){}
 $("news").textContent = "Новости дня:\n" + NEWS.map(function(n,i){return (i+1)+". "+n}).join("\n");
 $("dig").textContent = DIG;
 $("eth").innerHTML = ETH.map(function(e,i){return '<div><span class="num" style="font-size:30px">'+(i+1)+'</span><span><b>'+e[0]+'</b><span class="muted">'+e[1]+'</span></span></div>'}).join("");
