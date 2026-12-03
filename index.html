@@ -104,7 +104,7 @@
     <div class="bar"></div>
     <p class="meta"><b>Асхат Еркимбай</b> · 3 декабря 2026 · 13:00–14:30 · Narxoz University, Алматы</p>
     <div class="btns">
-      <a class="btn btn-main" id="tgBtn" href="#">Группа воркшопа в Telegram</a>
+      <a class="btn btn-main" href="#rooms">Узнать свою редакцию</a>
       <a class="btn btn-ghost" href="https://aistudio.google.com" target="_blank" rel="noopener">Открыть AI Studio →</a>
     </div>
   </div>
@@ -121,7 +121,7 @@
     <div><span class="t">13:14–13:24</span><span>Демо на экране: AI Studio за 6 шагов</span></div>
     <div><span class="t">13:24–13:28</span><span>Команды, роли, выбор редакции</span></div>
     <div><span class="t">13:28–13:53</span><span><b>Раунд 1.</b> Свой ИИ-фильтр: инструкция, оценка 15 новостей, проверка</span></div>
-    <div><span class="t">13:53–14:03</span><span><b>Раунд 2.</b> Утренний дайджест в Telegram</span></div>
+    <div><span class="t">13:53–14:03</span><span><b>Раунд 2.</b> Утренний дайджест для Telegram-канала</span></div>
     <div><span class="t">14:03–14:15</span><span>Одна лента, шесть дайджестов: сравниваем</span></div>
     <div><span class="t">14:15–14:30</span><span>Чек-лист этики. Как собрать полный Радар дома</span></div>
   </div>
@@ -183,7 +183,7 @@
   <ol class="steps">
     <li>Отправьте запрос ниже в тот же чат AI Studio.</li>
     <li>Прочитайте дайджест глазами главного редактора: что бы вы вычеркнули, что проверите?</li>
-    <li>Опубликуйте его в группе воркшопа с названием вашей редакции. Дайджест публикует человек.</li>
+    <li>Покажите дайджест залу: подключите ноутбук к проектору. Дайджест публикует человек.</li>
   </ol>
   <div class="copy"><div class="ttl">Запрос на дайджест</div><button class="btn btn-main" data-copy="dig">Копировать</button><pre id="dig"></pre></div>
 </section>
@@ -241,7 +241,6 @@
 <div class="toast" id="toast">Скопировано</div>
 
 <script>
-var TELEGRAM_LINK = ""; // ← ссылка на группу воркшопа (t.me/+...)
 
 var ROOMS = [
   ["А","Экологический сайт","Восточный Казахстан и область Абай","жители Усть-Каменогорска, Семея, Риддера, которые волнуются за воздух, воду и здоровье","воздух, вода, леса, здоровье","политические заявления без экологии, новости других стран"],
@@ -332,9 +331,6 @@ document.querySelectorAll("[data-copy]").forEach(function(b){
 });
 function fallback(txt){var a=document.createElement("textarea"); a.value=txt; document.body.appendChild(a); a.select(); try{document.execCommand("copy"); toast()}catch(e){} a.remove()}
 
-var tg=$("tgBtn");
-if(TELEGRAM_LINK){tg.href=TELEGRAM_LINK; tg.target="_blank"; tg.rel="noopener"}
-else{tg.addEventListener("click",function(e){e.preventDefault(); alert("Ссылку на группу покажет ведущий (QR на экране).")})}
 </script>
 </body>
 </html>
